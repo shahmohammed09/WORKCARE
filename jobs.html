@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Worker Jobs – WORKCARE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fa;
+}
+
+header {
+  background: #1f3cff;
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header button {
+  background: white;
+  color: #1f3cff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+}
+
+.job {
+  border-left: 5px solid #1f3cff;
+  padding-left: 15px;
+}
+
+.complete-btn {
+  margin-top: 15px;
+  padding: 12px 18px;
+  background: #22c55e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>My Job</h2>
+  <button onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+  <div class="card" id="jobCard"></div>
+</div>
+
+<script>
+const worker = JSON.parse(localStorage.getItem("workcare_worker_login"));
+const job = JSON.parse(localStorage.getItem("workcare_job"));
+const jobCard = document.getElementById("jobCard");
+
+if (!worker) {
+  alert("Please login as worker");
+  window.location.href = "login.html";
+}
+
+if (!job || !job.assignedWorker) {
+  jobCard.innerHTML = "<p>No job assigned yet.</p>";
+} else if (job.assignedWorker.id !== worker.id) {
+  jobCard.innerHTML = "<p>No job assigned to you.</p>";
+} else {
+  renderJob();
+}
+
+function renderJob() {
+  jobCard.innerHTML = `
+    <div class="job">
+      <p><strong>Job ID:</strong> ${job.jobId}</p>
+      <p><strong>Service:</strong> ${job.service}</p>
+      <p><strong>Customer:</strong> ${job.customer?.name}</p>
+      <p><strong>Address:</strong> ${job.customer?.address}</p>
+      <p><strong>Status:</strong> ${job.status}</p>
+
+      ${
+        job.status !== "Work Completed"
+          ? `<button class="complete-btn" onclick="completeJob()">Mark as Completed</button>`
+          : `<p>✅ Job Completed</p>`
+      }
+    </div>
+  `;
+}
+
+function completeJob() {
+  job.status = "Work Completed";
+  localStorage.setItem("workcare_job", JSON.stringify(job));
+  alert("Job marked as completed");
+  renderJob();
+}
+
+function logout() {
+  localStorage.removeItem("workcare_worker_login");
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

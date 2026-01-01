@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shop Dashboard – WORKCARE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fa;
+}
+
+header {
+  background: #1f3cff;
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header button {
+  background: white;
+  color: #1f3cff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+  margin-top: 0;
+  color: #1f3cff;
+}
+
+.job {
+  border-left: 5px solid #1f3cff;
+  padding-left: 15px;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.nav-buttons button {
+  flex: 1;
+  padding: 12px;
+  background: #1f3cff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2 id="shopName">Shop Dashboard</h2>
+  <button onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h3>Shop Details</h3>
+    <p id="shopInfo"></p>
+  </div>
+
+  <div class="card">
+    <h3>Latest Customer Job</h3>
+    <div id="jobInfo" class="job"></div>
+  </div>
+
+  <div class="nav-buttons">
+    <button onclick="goWorkers()">Manage Workers</button>
+    <button onclick="goJobs()">View Jobs</button>
+  </div>
+
+</div>
+
+<script>
+// Load shop data
+const shop = JSON.parse(localStorage.getItem("workcare_shop_data"));
+const job = JSON.parse(localStorage.getItem("workcare_job"));
+
+if (!shop) {
+  alert("Please login first");
+  window.location.href = "login.html";
+}
+
+// Display shop info
+document.getElementById("shopName").innerText = shop.name;
+document.getElementById("shopInfo").innerText =
+  `${shop.service} | ${shop.area} | ${shop.phone}`;
+
+// Display job info
+const jobDiv = document.getElementById("jobInfo");
+
+if (job) {
+  jobDiv.innerHTML = `
+    <p><strong>Job ID:</strong> ${job.jobId}</p>
+    <p><strong>Service:</strong> ${job.service}</p>
+    <p><strong>Customer:</strong> ${job.customer?.name || "Guest"}</p>
+    <p><strong>Address:</strong> ${job.customer?.address || "N/A"}</p>
+    <p><strong>Status:</strong> ${job.status}</p>
+  `;
+} else {
+  jobDiv.innerHTML = "<p>No jobs yet.</p>";
+}
+
+function goWorkers() {
+  window.location.href = "workers.html";
+}
+
+function goJobs() {
+  window.location.href = "jobs.html";
+}
+
+function logout() {
+  localStorage.removeItem("workcare_shop_login");
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

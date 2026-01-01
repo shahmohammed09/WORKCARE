@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Select Service – WORKCARE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fa;
+}
+
+header {
+  background: #1f3cff;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+h2 {
+  margin-bottom: 10px;
+}
+
+.welcome {
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.service-card {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+}
+
+.service-card span {
+  font-size: 40px;
+  display: block;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Select a Service</h2>
+</header>
+
+<div class="container">
+  <p class="welcome" id="welcomeText"></p>
+
+  <div class="services">
+    <div class="service-card" onclick="selectService('Electrician')">
+      <span>💡</span>
+      Electrician
+    </div>
+
+    <div class="service-card" onclick="selectService('Plumber')">
+      <span>🚰</span>
+      Plumber
+    </div>
+
+    <div class="service-card" onclick="selectService('Bike Mechanic')">
+      <span>🏍️</span>
+      Bike Mechanic
+    </div>
+
+    <div class="service-card" onclick="selectService('AC Repair')">
+      <span>❄️</span>
+      AC Repair
+    </div>
+  </div>
+</div>
+
+<script>
+// Show customer name
+const customer = JSON.parse(localStorage.getItem("workcare_customer"));
+if (customer && customer.name) {
+  document.getElementById("welcomeText").innerText =
+    "Welcome, " + customer.name + ". What service do you need today?";
+} else {
+  document.getElementById("welcomeText").innerText =
+    "What service do you need today?";
+}
+
+function selectService(service) {
+  localStorage.setItem("workcare_service", service);
+  window.location.href = "shops.html";
+}
+</script>
+
+</body>
+</html>
